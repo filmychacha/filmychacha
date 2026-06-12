@@ -24,7 +24,7 @@ const moviesData = [
         year: "2022",
         language: "Hindi Dubbed",
         size: "480p [423MB]",
-        image: "hhttps://wallpapers.com/images/hd/cool-kgf-chapter-2-poster-0axobl2ual8wurln.jpg",
+        image: "https://wallpapers.com/images/hd/cool-kgf-chapter-2-poster-0axobl2ual8wurln.jpg",
         downloadLink: "https://sparkling-credit-321b.wyfatige.workers.dev/1781290930/AhUOChdfSl8aFBhXXQQEQF8DHEoBB1MUXlVISV1XURVTVUxIAFxRFFlTH0xKF1deDgQMVVZTVklSTxcKUA/KGF_Chapter_2_(2022)_South_Indian_Hindi_Dubbed_Movie_Web-DL.mp4"
     },
     {
