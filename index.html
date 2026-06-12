@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FilmyChacha - Free Movie Downloading Portal</title>
+    <style>
+        /* CSS: Website ka Premium Dark & Red Look */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f12;
+            color: #ffffff;
+            padding-bottom: 50px;
+        }
+
+        /* Header / Logo */
+        header {
+            background-color: #16161a;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid #e50914;
+            box-shadow: 0px 4px 15px rgba(229, 9, 20, 0.2);
+        }
+
+        header h1 {
+            color: #e50914;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: #b3b3b3;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Search Section Box */
+        .search-container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #16161a;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .search-container h2 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .search-container input {
+            padding: 12px;
+            background: #2c2c35;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #searchName {
+            flex: 2;
+            min-width: 200px;
+        }
+
+        #searchYear {
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .search-container button {
+            padding: 12px 25px;
+            background: #e50914;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .search-container button:hover {
+            background: #b20710;
+            transform: scale(1.03);
+        }
+
+        /* Movies Section Title */
+        .section-title {
+            max-width: 1200px;
+            margin: 20px auto 10px auto;
+            padding: 0 20px;
+            font-size: 1.5rem;
+            color: #e50914;
+            border-left: 4px solid #e50914;
+        }
+
+        /* Movies Grid Layout */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Single Movie Card */
+        .movie-card {
+            background: #16161a;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            border: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            border-color: #e50914;
+            box-shadow: 0 5px 15px rgba(229, 9, 20, 0.3);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background-color: #222;
+        }
+
+        .movie-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .movie-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .movie-meta {
+            font-size: 0.85rem;
+            color: #b3b3b3;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .movie-meta span {
+            color: #e50914;
+            font-weight: bold;
+        }
+
+        .download-btn {
+            display: block;
+            text-align: center;
+            background: #e50914;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .download-btn:hover {
+            background: #b20710;
+        }
+
+        /* No Movies Found Message */
+        .no-results {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 40px;
+            color: #b3b3b3;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Box -->
+    <header>
+        <h1>FilmyChacha</h1>
+        <p>Aapka Apna Movie Downloading Adda - 100% Free</p>
+    </header>
+
+    <!-- Smart Search Engine -->
+    <div class="search-container">
+        <h2>Chacha Ka Smart Search Engine</h2>
+        <div class="search-box">
+            <input type="text" id="searchName" placeholder="Movie ka naam likhein... (e.g. Pushpa)">
+            <input type="number" id="searchYear" placeholder="Saal (Optional)" min="1900" max="2030">
+            <button onclick="filterMovies()">Search Karein</button>
+        </div>
+    </div>
+
+    <!-- Movies Section -->
+    <h2 class="section-title" id="displayTitle">Latest Uploaded Movies</h2>
+    <div class="movies-grid" id="moviesContainer">
+        <!-- Movies automatically yahan show hongi JavaScript ki madad se -->
+    </div>
+
+    <!-- Don't delete these tags, hum inko agle part me link karenge -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
