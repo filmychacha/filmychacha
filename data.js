@@ -24,7 +24,7 @@ const moviesData = [
         year: "2022",
         language: "Hindi Dubbed",
         size: "480p [423MB]",
-        image: "hhttps://wallpapers.com/images/hd/cool-kgf-chapter-2-poster-0axobl2ual8wurln.jpg",
+        image: "https://wallpapers.com/images/hd/cool-kgf-chapter-2-poster-0axobl2ual8wurln.jpg",
         downloadLink: "https://sparkling-credit-321b.wyfatige.workers.dev/1781290930/AhUOChdfSl8aFBhXXQQEQF8DHEoBB1MUXlVISV1XURVTVUxIAFxRFFlTH0xKF1deDgQMVVZTVklSTxcKUA/KGF_Chapter_2_(2022)_South_Indian_Hindi_Dubbed_Movie_Web-DL.mp4"
     },
     {
@@ -43,9 +43,9 @@ const moviesData = [
         language: "Hindi",
         size: "720p [1.01GB]",
         image: "https://www.bollywoodhungama.com/wp-content/uploads/2020/03/SA.jpg",
-        downloadLink: "hhttps://patient-union-6a2f.gaxitexa.workers.dev/1781290858/AhUOChdfSl8aFBhXXQQEQF8DHEoBB1MUXlVISV1XURVTVUxIAFxRFFlTH0xKF1deDgQMVVZSUElZTxcKUA/Singham_Again_(2024)_Hindi_Movie_720p_Web-DL.mp4"
-    }
-        {
+        downloadLink: "https://patient-union-6a2f.gaxitexa.workers.dev/1781290858/AhUOChdfSl8aFBhXXQQEQF8DHEoBB1MUXlVISV1XURVTVUxIAFxRFFlTH0xKF1deDgQMVVZSUElZTxcKUA/Singham_Again_(2024)_Hindi_Movie_720p_Web-DL.mp4"
+    },
+    {
         id: 6,
         title: "Chhava",
         year: "2025",
